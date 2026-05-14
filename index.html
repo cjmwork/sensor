@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TMHX 系列紅外線溫度計 — 選型指南</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f2ee;
+    --surface: #ffffff;
+    --surface-2: #f0ede8;
+    --border: #e0dbd2;
+    --border-strong: #c8c2b8;
+    --text: #1a1816;
+    --text-2: #5a5652;
+    --text-3: #9a948e;
+    --accent: #c94a1a;
+    --accent-light: #f9ede8;
+    --accent-mid: #e87a50;
+    --blue: #1a5fa8;
+    --blue-light: #e8f0fa;
+    --teal: #0e6b5a;
+    --teal-light: #e2f3ee;
+    --amber: #8a5a0a;
+    --amber-light: #fdf3e0;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Header */
+  header {
+    background: var(--text);
+    color: #fff;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.2);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    color: rgba(255,255,255,.7);
+    flex-shrink: 0;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; color: #fff; letter-spacing: -.5px;
+  }
+  .header-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -.01em;
+  }
+  .header-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,.45);
+    font-family: 'DM Mono', monospace;
+  }
+  .header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(255,255,255,.12);
+    color: rgba(255,255,255,.7);
+    letter-spacing: .04em;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+
+  /* Layout */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+
+  /* Progress steps */
+  .progress-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 2.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    opacity: .35;
+    transition: opacity .3s;
+  }
+  .step-item.active { opacity: 1; }
+  .step-item.done { opacity: .7; }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    color: var(--text-2);
+    flex-shrink: 0;
+    transition: all .3s;
+  }
+  .step-item.active .step-num {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .step-item.done .step-num {
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+  }
+  .step-info {}
+  .step-name { font-size: 12px; font-weight: 600; color: var(--text); }
+  .step-val { font-size: 11px; color: var(--text-3); font-family: 'DM Mono', monospace; }
+  .step-divider {
+    height: 1px; flex: 0 0 32px;
+    background: var(--border);
+    margin: 0 4px;
+  }
+
+  /* Section */
+  .section { margin-bottom: 2rem; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .reset-link {
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+  }
+  .reset-link:hover { text-decoration: underline; }
+
+  /* Option cards */
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .opt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, transform .1s;
+    user-select: none;
+  }
+  .opt-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+  }
+  .opt-card.selected {
+    border-color: var(--accent);
+    border-width: 2px;
+    background: var(--accent-light);
+    box-shadow: 0 0 0 3px rgba(201,74,26,.08);
+  }
+  .opt-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+    font-size: 18px;
+    transition: background .15s;
+  }
+  .opt-card.selected .opt-icon {
+    background: rgba(201,74,26,.15);
+  }
+  .opt-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .opt-card-desc {
+    font-size: 11px;
+    color: var(--text-3);
+    line-height: 1.4;
+  }
+
+  /* Temp & dist opts (smaller style) */
+  .opt-sm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .opt-sm:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+  .opt-sm.selected {
+    border-color: var(--accent);
+    border-width: 2px;
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .opt-sm-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Result */
+  .result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .result-count {
+    font-size: 13px;
+    color: var(--text-3);
+  }
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .result-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+  .result-card.primary {
+    border-color: var(--accent);
+    border-width: 2px;
+    position: relative;
+  }
+  .recommended-badge {
+    position: absolute;
+    top: -1px; right: 16px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    padding: 4px 10px;
+    border-radius: 0 0 8px 8px;
+  }
+  .rc-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: .02em;
+  }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+  .badge-teal { background: var(--teal-light); color: var(--teal); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .badge-red { background: var(--accent-light); color: var(--accent); }
+  .rc-model {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    word-break: break-all;
+  }
+  .spec-table { width: 100%; border-collapse: collapse; }
+  .spec-table tr td {
+    padding: 5px 0;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  .spec-table tr:last-child td { border-bottom: none; }
+  .spec-table .sk { color: var(--text-3); width: 46%; }
+  .spec-table .sv { font-weight: 500; text-align: right; color: var(--text); }
+  .no-result {
+    padding: 3rem;
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    color: var(--text-3);
+    font-size: 14px;
+  }
+
+  /* Divider */
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  /* Animate in */
+  .fade-in {
+    animation: fadeUp .3s ease forwards;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 0 1rem; }
+    .header-sub { display: none; }
+    main { padding: 1.5rem 1rem 4rem; }
+    .progress-bar { gap: 0; padding: .75rem 1rem; }
+    .step-divider { flex: 0 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">JS</div>
+    <span>Japan Sensor</span>
+  </div>
+  <div>
+    <div class="header-title">TMHX 系列 選型指南</div>
+    <div class="header-sub">Infrared Thermometer Selector · Rev.2019</div>
+  </div>
+  <div class="header-right">
+    <div class="pill"><div class="dot"></div>21 機型</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Progress -->
+  <div class="progress-bar" id="progress-bar">
+    <div class="step-item active" id="pi1">
+      <div class="step-num">1</div>
+      <div class="step-info">
+        <div class="step-name">應用特性</div>
+        <div class="step-val" id="pv1">請選擇</div>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" id="pi2">
+      <div class="step-num">2</div>
+      <div class="step-info">
+        <div class="step-name">溫度範圍</div>
+        <div class="step-val" id="pv2">待選</div>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" id="pi3">
+      <div class="step-num">3</div>
+      <div class="step-info">
+        <div class="step-name">量測距離</div>
+        <div class="step-val" id="pv3">待選</div>
+      </div>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" id="pi4">
+      <div class="step-num">✓</div>
+      <div class="step-info">
+        <div class="step-name">推薦結果</div>
+        <div class="step-val" id="pv4">待篩選</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <span class="section-title">Step 1 — 選擇應用特性</span>
+    </div>
+    <div class="opt-grid">
+      <div class="opt-card" onclick="pick(1,'general',this,'一般用途')">
+        <div class="opt-icon">🌡️</div>
+        <div class="opt-card-title">一般用途</div>
+        <div class="opt-card-desc">金屬、製程通用量測，最完整機型選擇</div>
+      </div>
+      <div class="opt-card" onclick="pick(1,'minute',this,'微小點量測')">
+        <div class="opt-icon">🔬</div>
+        <div class="opt-card-title">微小點量測</div>
+        <div class="opt-card-desc">φ0.7mm 極小目標，CSE 系列專屬</div>
+      </div>
+      <div class="opt-card" onclick="pick(1,'fast',this,'高速回應')">
+        <div class="opt-icon">⚡</div>
+        <div class="opt-card-title">高速回應</div>
+        <div class="opt-card-desc">0.1ms 世界最快 (CUE) 或 1ms (CHE)</div>
+      </div>
+      <div class="opt-card" onclick="pick(1,'longdist',this,'長距離量測')">
+        <div class="opt-icon">📡</div>
+        <div class="opt-card-title">長距離量測</div>
+        <div class="opt-card-desc">500mm 遠距，0~1350°C 寬溫度範圍</div>
+      </div>
+      <div class="opt-card" onclick="pick(1,'glass',this,'玻璃量測')">
+        <div class="opt-icon">🪟</div>
+        <div class="opt-card-title">玻璃量測</div>
+        <div class="opt-card-desc">玻璃表面 50~2400°C，CGE 系列</div>
+      </div>
+      <div class="opt-card" onclick="pick(1,'special',this,'特殊材料')">
+        <div class="opt-icon">⚙️</div>
+        <div class="opt-card-title">特殊材料</div>
+        <div class="opt-card-desc">鏡面 / 薄膜 / 石英 / 燈加熱 / 火焰偵測</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="section" id="s2" style="display:none">
+    <div class="section-header">
+      <span class="section-title">Step 2 — 溫度範圍</span>
+      <button class="reset-link" onclick="resetFrom(2)">← 重選應用</button>
+    </div>
+    <div class="opt-sm-grid" id="temp-opts"></div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="section" id="s3" style="display:none">
+    <div class="section-header">
+      <span class="section-title">Step 3 — 量測距離</span>
+      <button class="reset-link" onclick="resetFrom(3)">← 重選溫度</button>
+    </div>
+    <div class="opt-sm-grid" id="dist-opts"></div>
+  </div>
+
+  <hr class="divider" id="result-divider" style="display:none">
+
+  <!-- Results -->
+  <div id="result-section" style="display:none">
+    <div class="result-header">
+      <span class="section-title">推薦機型</span>
+      <span class="result-count" id="result-count"></span>
+    </div>
+    <div class="results-grid" id="result-cards"></div>
+
+    <hr class="divider" style="margin-top:2rem">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem">
+      <div style="font-size:13px;font-weight:600;color:var(--text-3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem">共通規格</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;font-size:13px">
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);color:var(--text-2)">🔌 電源電壓：DC 4.7 ~ 27V, 0.1A max</div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);color:var(--text-2)">📶 類比輸出：4~20mA / 0~20mA / 0~1V / mV/°C</div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);color:var(--text-2)">🔔 警報輸出：Open-drain 27VDC, 0.2A</div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);color:var(--text-2)">🔗 通訊：RS232C (非隔離)</div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);color:var(--text-2)">🌡️ 使用環境：0~50°C, 30~85%RH</div>
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);color:var(--text-2)">🛡️ 防護等級：相當於 IP67</div>
+        <div style="padding:8px 0;color:var(--text-2)">✅ 認證：CE marking (EMC EN61326-1:2013)</div>
+        <div style="padding:8px 0;color:var(--text-2)">👁️ 瞄準：紅色 LED 同軸瞄準 (可開關)</div>
+      </div>
+    </div>
+
+    <div style="margin-top:1rem;text-align:center">
+      <button onclick="resetFrom(1)" style="padding:10px 28px;border:1.5px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);cursor:pointer;font-size:13px;font-weight:500;font-family:inherit;color:var(--text-2);transition:all .15s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border-strong)';this.style.color='var(--text-2)'">↺ 重新選型</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Japan Sensor Corporation &nbsp;·&nbsp; TMHX Series Selector &nbsp;·&nbsp; 資料以型錄 Rev.201906 為準，規格如有異動以原廠公告為準
+</footer>
+
+<script>
+const models = [
+  {id:'CNE-35',  name:'TMHX-CNE0500\n-0035E1.6',  series:'CNE', app:'general',  tempKey:'0~500',   dist:35,  spot:'φ1.6mm',  resp:'10ms',   spectral:'2.0~6.8μm', acc:'<300°C: ±3°C\n≥300°C: ±1%',        weight:'80g',  badge:'badge-blue',  label:'一般用途'},
+  {id:'CNE-70',  name:'TMHX-CNE0500\n-0070E003',  series:'CNE', app:'general',  tempKey:'0~500',   dist:70,  spot:'φ3.0mm',  resp:'10ms',   spectral:'2.0~6.8μm', acc:'<300°C: ±3°C\n≥300°C: ±1%',        weight:'80g',  badge:'badge-blue',  label:'一般用途'},
+  {id:'CNE-120', name:'TMHX-CNE0500\n-0120E5.5',  series:'CNE', app:'general',  tempKey:'0~500',   dist:120, spot:'φ5.5mm',  resp:'10ms',   spectral:'2.0~6.8μm', acc:'<300°C: ±3°C\n≥300°C: ±1%',        weight:'80g',  badge:'badge-blue',  label:'一般用途'},
+  {id:'CSE-40',  name:'TMHX-CSE0500\n-0040H0.7',  series:'CSE', app:'minute',   tempKey:'0~500',   dist:40,  spot:'φ0.7mm',  resp:'10ms',   spectral:'5.0~6.8μm', acc:'<300°C: ±3°C\n≥300°C: ±1%',        weight:'190g', badge:'badge-teal',  label:'微小點'},
+  {id:'CSE-100', name:'TMHX-CSE0500\n-0100E001',  series:'CSE', app:'minute',   tempKey:'0~500',   dist:100, spot:'φ1.0mm',  resp:'10ms',   spectral:'2.0~6.8μm', acc:'±5°C',                              weight:'85g',  badge:'badge-teal',  label:'微小點'},
+  {id:'CHE-100', name:'TMHX-CHE0500\n-0100B3.5',  series:'CHE', app:'fast',     tempKey:'0~500',   dist:100, spot:'φ3.5mm',  resp:'1ms',    spectral:'2.0~6.8μm', acc:'<350°C: ±3.5°C\n≥350°C: ±1%',      weight:'85g',  badge:'badge-amber', label:'快速 1ms'},
+  {id:'CHE-200', name:'TMHX-CHE0500\n-0200B007',  series:'CHE', app:'fast',     tempKey:'0~500',   dist:200, spot:'φ7.0mm',  resp:'1ms',    spectral:'2.0~6.8μm', acc:'<350°C: ±3.5°C\n≥350°C: ±1%',      weight:'85g',  badge:'badge-amber', label:'快速 1ms'},
+  {id:'CUE-200', name:'TMHX-CUE0500\n-0200H008',  series:'CUE', app:'fast',     tempKey:'0~500',   dist:200, spot:'φ8.0mm',  resp:'0.1ms',  spectral:'2.0~6.8μm', acc:'<400°C: ±4°C\n≥400°C: ±1%',        weight:'190g', badge:'badge-red',   label:'超快 0.1ms'},
+  {id:'CLE-500', name:'TMHX-CLE1350\n-0500B009',  series:'CLE', app:'longdist', tempKey:'0~1350',  dist:500, spot:'φ9.0mm',  resp:'10ms',   spectral:'3.0~5.6μm', acc:'<300°C: ±3°C\n≥300°C: ±1%',        weight:'90g',  badge:'badge-teal',  label:'長距離 500mm'},
+  {id:'CGE1200-180', name:'TMHX-CGE1200\n-0180E007', series:'CGE', app:'glass', tempKey:'50~1200', dist:180, spot:'φ7.0mm',  resp:'50ms',   spectral:'5.0~5.6μm', acc:'<300°C: ±3°C\n≥300°C: ±1%',        weight:'80g',  badge:'badge-blue',  label:'玻璃 1200°C'},
+  {id:'CGE1200-500', name:'TMHX-CGE1200\n-0500E020', series:'CGE', app:'glass', tempKey:'50~1200', dist:500, spot:'φ20mm',   resp:'50ms',   spectral:'5.0~5.6μm', acc:'<300°C: ±3°C\n≥300°C: ±1%',        weight:'80g',  badge:'badge-blue',  label:'玻璃 1200°C'},
+  {id:'CGE2400-150', name:'TMHX-CGE2400\n-0150H2.2', series:'CGE', app:'glass', tempKey:'50~2400', dist:150, spot:'φ2.2mm',  resp:'10ms',   spectral:'5.0~5.6μm', acc:'<300°C: ±3°C\n≥1200°C: ±2%',       weight:'190g', badge:'badge-red',   label:'玻璃 2400°C'},
+  {id:'CGE2400-300', name:'TMHX-CGE2400\n-0300H4.5', series:'CGE', app:'glass', tempKey:'50~2400', dist:300, spot:'φ4.5mm',  resp:'10ms',   spectral:'5.0~5.6μm', acc:'<300°C: ±3°C\n≥1200°C: ±2%',       weight:'190g', badge:'badge-red',   label:'玻璃 2400°C'},
+  {id:'CGE2400-1500',name:'TMHX-CGE2400\n-1500H020', series:'CGE', app:'glass', tempKey:'50~2400', dist:1500,spot:'φ20mm',   resp:'10ms',   spectral:'5.0~5.6μm', acc:'<300°C: ±3°C\n≥1200°C: ±2%',       weight:'190g', badge:'badge-red',   label:'玻璃 2400°C'},
+  {id:'CME-20',  name:'TMHX-CME0250\n-0020E004',  series:'CME', app:'special',  tempKey:'50~250',  dist:20,  spot:'φ4.0mm',  resp:'50ms',   spectral:'2~6.8μm',   acc:'±5°C',                              weight:'110g', badge:'badge-teal',  label:'鏡面'},
+  {id:'CME-50',  name:'TMHX-CME0250\n-0050H003',  series:'CME', app:'special',  tempKey:'50~250',  dist:50,  spot:'φ3.0mm',  resp:'50ms',   spectral:'2~6.8μm',   acc:'±5°C',                              weight:'210g', badge:'badge-teal',  label:'鏡面'},
+  {id:'CFE-200', name:'TMHX-CFE0350\n-0200E012',  series:'CFE', app:'special',  tempKey:'80~350',  dist:200, spot:'φ12mm',   resp:'50ms',   spectral:'3.4μm',     acc:'±4°C',                              weight:'80g',  badge:'badge-blue',  label:'薄膜'},
+  {id:'CQE-200a',name:'TMHX-CQE0500\n-0200E011',  series:'CQE', app:'special',  tempKey:'50~500',  dist:200, spot:'φ11mm',   resp:'50ms',   spectral:'3.0~4.0μm', acc:'<300°C: ±3°C\n≥300°C: ±1%',        weight:'80g',  badge:'badge-blue',  label:'穿透石英'},
+  {id:'CQE-200b',name:'TMHX-CQE0500\n-0200H004',  series:'CQE', app:'special',  tempKey:'50~500',  dist:200, spot:'φ4.0mm',  resp:'10ms',   spectral:'2.8~3.9μm', acc:'<300°C: ±4°C\n≥300°C: ±1.5%',      weight:'190g', badge:'badge-amber', label:'穿透石英'},
+  {id:'CPE-180', name:'TMHX-CPE1200\n-0180E007',  series:'CPE', app:'special',  tempKey:'0~1200',  dist:180, spot:'φ7mm',    resp:'10ms',   spectral:'5.0~6.8μm', acc:'<300°C: ±3°C\n≥300°C: ±1%',        weight:'80g',  badge:'badge-amber', label:'燈加熱'},
+  {id:'CVE-200', name:'TMHX-CVE1300\n-0200H4.5',  series:'CVE', app:'special',  tempKey:'200~1300',dist:200, spot:'φ4.5mm',  resp:'10ms',   spectral:'3.9μm',     acc:'<300°C: ±3°C\n≥300°C: ±1%',        weight:'190g', badge:'badge-amber', label:'穿透火焰'},
+  {id:'CBE-300', name:'TMHX-CBE1500\n-0300E018',  series:'CBE', app:'special',  tempKey:'150~1500',dist:300, spot:'φ18mm',   resp:'50ms',   spectral:'4.3μm',     acc:'不保證精度',                         weight:'80g',  badge:'badge-red',   label:'火焰偵測'},
+];
+
+const tempLabels = {
+  'general':  [['0~500','0 ~ 500°C']],
+  'minute':   [['0~500','0 ~ 500°C']],
+  'fast':     [['0~500','0 ~ 500°C']],
+  'longdist': [['0~1350','0 ~ 1350°C']],
+  'glass':    [['50~1200','50 ~ 1200°C'],['50~2400','50 ~ 2400°C']],
+  'special':  [['50~250','50 ~ 250°C（鏡面）'],['80~350','80 ~ 350°C（薄膜）'],['50~500','50 ~ 500°C（石英）'],['0~1200','0 ~ 1200°C（燈加熱）'],['200~1300','200 ~ 1300°C（火焰穿透）'],['150~1500','150 ~ 1500°C（火焰偵測）']],
+};
+
+let sel = {};
+
+function updateProgress() {
+  const steps = [{id:'pi1',vId:'pv1'},{id:'pi2',vId:'pv2'},{id:'pi3',vId:'pv3'},{id:'pi4',vId:'pv4'}];
+  const appNames = {general:'一般用途',minute:'微小點',fast:'高速回應',longdist:'長距離',glass:'玻璃量測',special:'特殊材料'};
+  const current = sel.app ? (sel.temp ? (sel.dist ? 4 : 3) : 2) : 1;
+  document.getElementById('pi1').className = 'step-item ' + (current===1?'active':'done');
+  document.getElementById('pv1').textContent = sel.app ? appNames[sel.app] : '請選擇';
+  document.getElementById('pi2').className = 'step-item ' + (current===2?'active':current>2?'done':'');
+  document.getElementById('pv2').textContent = sel.temp ? sel.temp+'°C' : '待選';
+  document.getElementById('pi3').className = 'step-item ' + (current===3?'active':current>3?'done':'');
+  document.getElementById('pv3').textContent = sel.dist ? sel.dist+'mm' : '待選';
+  document.getElementById('pi4').className = 'step-item ' + (current===4?'active':'');
+  const matched = current===4 ? models.filter(m=>m.app===sel.app&&m.tempKey===sel.temp&&m.dist==sel.dist) : [];
+  document.getElementById('pv4').textContent = current===4 ? matched.length+'款機型' : '待篩選';
+}
+
+function pick(step, val, el, label) {
+  if(step===1) {
+    sel={app:val};
+    document.querySelectorAll('.opt-card').forEach(c=>c.classList.remove('selected'));
+    el.classList.add('selected');
+    buildStep2();
+  } else if(step===2) {
+    sel.temp = val;
+    document.querySelectorAll('#temp-opts .opt-sm').forEach(c=>c.classList.remove('selected'));
+    el.classList.add('selected');
+    buildStep3();
+  } else if(step===3) {
+    sel.dist = val;
+    document.querySelectorAll('#dist-opts .opt-sm').forEach(c=>c.classList.remove('selected'));
+    el.classList.add('selected');
+    showResults();
+  }
+  updateProgress();
+}
+
+function buildStep2() {
+  const ranges = tempLabels[sel.app]||[];
+  const to = document.getElementById('temp-opts');
+  to.innerHTML='';
+  ranges.forEach(([v,l])=>{
+    const d = document.createElement('div');
+    d.className='opt-sm';
+    d.innerHTML = `<span>🌡️</span><span>${l}</span>`;
+    d.onclick=function(){pick(2,v,this)};
+    to.appendChild(d);
+  });
+  document.getElementById('s2').style.display='block';
+  document.getElementById('s2').classList.add('fade-in');
+  document.getElementById('s3').style.display='none';
+  document.getElementById('result-divider').style.display='none';
+  document.getElementById('result-section').style.display='none';
+  if(ranges.length===1) pick(2,ranges[0][0],to.firstChild);
+}
+
+function buildStep3() {
+  const filtered = models.filter(m=>m.app===sel.app&&m.tempKey===sel.temp);
+  const dists = [...new Set(filtered.map(m=>m.dist))].sort((a,b)=>a-b);
+  const to = document.getElementById('dist-opts');
+  to.innerHTML='';
+  dists.forEach(d=>{
+    const el = document.createElement('div');
+    el.className='opt-sm';
+    el.innerHTML = `<span>📏</span><span>${d} mm</span>`;
+    el.onclick=function(){pick(3,d,this)};
+    to.appendChild(el);
+  });
+  document.getElementById('s3').style.display='block';
+  document.getElementById('s3').classList.add('fade-in');
+  document.getElementById('result-divider').style.display='none';
+  document.getElementById('result-section').style.display='none';
+  if(dists.length===1) pick(3,dists[0],to.firstChild);
+}
+
+function showResults() {
+  const matched = models.filter(m=>m.app===sel.app&&m.tempKey===sel.temp&&m.dist==sel.dist);
+  const rc = document.getElementById('result-cards');
+  rc.innerHTML='';
+  document.getElementById('result-count').textContent = matched.length ? `共 ${matched.length} 款符合` : '';
+  if(!matched.length){
+    rc.innerHTML='<div class="no-result">😕 未找到符合條件的機型，請調整選項</div>';
+  } else {
+    matched.forEach((m,i)=>{
+      const card = document.createElement('div');
+      card.className='result-card fade-in'+(i===0?' primary':'');
+      const modelDisplay = m.name.replace('\n','<br>');
+      card.innerHTML=`
+        ${i===0?'<div class="recommended-badge">RECOMMENDED</div>':''}
+        <span class="rc-badge ${m.badge}">${m.label}</span>
+        <div class="rc-model">${modelDisplay}</div>
+        <table class="spec-table">
+          <tr><td class="sk">溫度範圍</td><td class="sv">${m.tempKey}°C</td></tr>
+          <tr><td class="sk">量測距離</td><td class="sv">${m.dist} mm</td></tr>
+          <tr><td class="sk">光點尺寸</td><td class="sv">${m.spot}</td></tr>
+          <tr><td class="sk">回應時間</td><td class="sv">${m.resp}</td></tr>
+          <tr><td class="sk">波長範圍</td><td class="sv">${m.spectral}</td></tr>
+          <tr><td class="sk">精度</td><td class="sv" style="white-space:pre-line;text-align:right;font-size:11.5px">${m.acc}</td></tr>
+          <tr><td class="sk">重量</td><td class="sv">${m.weight}</td></tr>
+        </table>`;
+      rc.appendChild(card);
+    });
+  }
+  document.getElementById('result-divider').style.display='block';
+  document.getElementById('result-section').style.display='block';
+  document.getElementById('result-section').classList.add('fade-in');
+  document.getElementById('result-section').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function resetFrom(step) {
+  if(step<=1){
+    sel={};
+    document.querySelectorAll('.opt-card').forEach(c=>c.classList.remove('selected'));
+    document.getElementById('s2').style.display='none';
+  }
+  if(step<=2){
+    delete sel.temp; delete sel.dist;
+    document.querySelectorAll('#temp-opts .opt-sm').forEach(c=>c.classList.remove('selected'));
+    document.getElementById('s3').style.display='none';
+  }
+  if(step<=3){
+    delete sel.dist;
+    document.querySelectorAll('#dist-opts .opt-sm').forEach(c=>c.classList.remove('selected'));
+  }
+  document.getElementById('result-divider').style.display='none';
+  document.getElementById('result-section').style.display='none';
+  updateProgress();
+}
+</script>
+</body>
+</html>
